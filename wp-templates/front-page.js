@@ -1,23 +1,11 @@
-import { gql, useQuery } from '@apollo/client';
+import { useQuery } from '@apollo/client';
+import Home from '../components/home/Home';
+import content from '../content/home';
+import { PROJECTS_QUERY, withProjects } from '../lib/projects';
 
-// Placeholder home: proves the Faust <-> WPGraphQL link works.
 export default function FrontPage() {
 	const { data } = useQuery(FrontPage.query);
-	const { title, description } = data?.generalSettings ?? {};
-
-	return (
-		<main className="home">
-			<h1>{title ?? 'Non Nobis Studio'}</h1>
-			{description && <p>{description}</p>}
-		</main>
-	);
+	return <Home content={withProjects(content, data)} />;
 }
 
-FrontPage.query = gql`
-	query GetFrontPage {
-		generalSettings {
-			title
-			description
-		}
-	}
-`;
+FrontPage.query = PROJECTS_QUERY;

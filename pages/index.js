@@ -1,10 +1,21 @@
 import '../faust.config';
-import { getWordPressProps, WordPressTemplate } from '@faustwp/core';
+import { getApolloClient } from '@faustwp/core';
+import Home from '../components/home/Home';
+import content from '../content/home';
+import { PROJECTS_QUERY, withProjects } from '../lib/projects';
 
-export default function Page(props) {
-	return <WordPressTemplate {...props} />;
-}
+export default Home;
 
-export function getStaticProps(ctx) {
-	return getWordPressProps({ ctx });
+export async function getStaticProps() {
+	let data = null;
+	try {
+		({ data } = await getApolloClient().query({ query: PROJECTS_QUERY, fetchPolicy: 'no-cache' }));
+	} catch (error) {
+		// En production, une revalidation ISR qui échoue garde la dernière page valide.
+		// Au build, on retombe sur le contenu local pour ne pas bloquer le déploiement.
+		const building = process.env.NEXT_PHASE === 'phase-production-build';
+		if (process.env.NEXT_PUBLIC_SITE_ENV === 'production' && !building) throw error;
+		console.warn(`WordPress injoignable, contenu local utilisé : ${error.message}`);
+	}
+	return { props: { content: withProjects(content, data) }, revalidate: 60 };
 }

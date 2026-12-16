@@ -30,6 +30,14 @@ module.exports = withFaust({
 				port: wordpressUrl.port,
 				pathname: '/wp-content/uploads/**',
 			},
+			// Bedrock : les médias sont sous /app/uploads, sur l'origine WP ou le domaine statique.
+			{
+				protocol: wordpressUrl.protocol.replace(':', ''),
+				hostname: getWpHostname(),
+				port: wordpressUrl.port,
+				pathname: '/app/uploads/**',
+			},
+			{ protocol: 'https', hostname: 'static.seijakustores.com', pathname: '/app/uploads/**' },
 		],
 	},
 	async headers() {
