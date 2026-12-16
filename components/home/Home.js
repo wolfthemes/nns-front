@@ -1,6 +1,8 @@
+import Link from 'next/link';
 import { MotionConfig, motion } from 'motion/react';
 import ScrollFadeText from './ScrollFadeText';
 import SEO from './SEO';
+import RevealLines from './RevealLines';
 import { Archivo } from 'next/font/google';
 import HeroLettering from './HeroLettering';
 import Projects from './Projects';
@@ -50,7 +52,7 @@ export default function Home({ content: c }) {
 					<section id="studio" className={s.studio}>
 						<ScrollFadeText as="h2" text={c.intro} minOpacity={0.12} />
 						<div>
-							<motion.p {...reveal}>{c.paragraph}</motion.p>
+							<RevealLines text={c.paragraph} />
 						</div>
 					</section>
 
@@ -68,7 +70,7 @@ export default function Home({ content: c }) {
 					<footer className={s.footer}>
 						<a href={`mailto:${c.cta.email}`}>{c.cta.email}</a>
 						<span>© 2026 Non Nobis Studio</span>
-						<a href="#top">Mentions légales</a>
+						<Link href="/mentions-legales">Mentions légales</Link>
 					</footer>
 				</section>
 			</div>
