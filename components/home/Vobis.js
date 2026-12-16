@@ -1,6 +1,7 @@
 import { useCallback, useRef } from 'react';
 import { DESIGN, line } from '../../lib/lettering';
 import useWeights from './useWeights';
+import { track } from '../../lib/track';
 import s from './Home.module.scss';
 
 const { width: W, gap, weight: T } = DESIGN;
@@ -54,6 +55,7 @@ export default function Vobis({ label, email }) {
 				onPointerLeave={close}
 				onFocus={open}
 				onBlur={close}
+				onClick={() => track('cta_click', { location: 'home_contact' })}
 			>
 				{label}
 			</a>

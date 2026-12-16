@@ -7,6 +7,7 @@ import { Archivo } from 'next/font/google';
 import HeroLettering from './HeroLettering';
 import Projects from './Projects';
 import Vobis from './Vobis';
+import { track } from '../../lib/track';
 import s from './Home.module.scss';
 
 const archivo = Archivo({ subsets: ['latin'], axes: ['wdth'], display: 'swap' });
@@ -68,7 +69,12 @@ export default function Home({ content: c }) {
 						<Vobis label={c.cta.label} email={c.cta.email} />
 					</div>
 					<footer className={s.footer}>
-						<a href={`mailto:${c.cta.email}`}>{c.cta.email}</a>
+						<a
+							href={`mailto:${c.cta.email}`}
+							onClick={() => track('cta_click', { location: 'home_footer' })}
+						>
+							{c.cta.email}
+						</a>
 						<span>© 2026 Non Nobis Studio</span>
 						<Link href="/mentions-legales">Mentions légales</Link>
 					</footer>

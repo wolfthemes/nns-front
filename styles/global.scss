@@ -1,3 +1,21 @@
 body {
 	margin: 0;
 }
+
+// Voile blanc qui s'efface au chargement de la page. CSS seul : il part même sans JS.
+body::after {
+	content: '';
+	position: fixed;
+	inset: 0;
+	z-index: 1000;
+	background: #fff;
+	pointer-events: none;
+	animation: page-veil 0.7s ease 0.15s forwards;
+}
+
+@keyframes page-veil {
+	to {
+		opacity: 0;
+		visibility: hidden;
+	}
+}
