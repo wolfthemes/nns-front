@@ -87,10 +87,41 @@ $ease: cubic-bezier(0.7, 0, 0.2, 1);
 		flex-wrap: wrap;
 		align-items: center;
 		gap: 4px 28px;
+
+		// Mobile : menu + sélecteur de langue tiennent sur une seule ligne.
+		@media (width <= 600px) {
+			gap: 4px 14px;
+		}
+	}
+
+	// Sélecteur de langue : la langue courante est pleine, l'autre en retrait.
+	.lang {
+		font-size: 14px;
+		letter-spacing: 0.06em;
+		white-space: nowrap;
+
+		span {
+			opacity: 0.55;
+			transition: opacity 0.2s;
+		}
+
+		.current,
+		&:hover span {
+			opacity: 1;
+		}
+
+		&:hover {
+			opacity: 1;
+		}
 	}
 
 	.pill {
 		padding: 0 22px;
+
+		@media (width <= 600px) {
+			padding: 0 16px;
+		}
+
 		border-radius: 999px;
 		background: $paper;
 		color: $ink;
@@ -218,6 +249,11 @@ $ease: cubic-bezier(0.7, 0, 0.2, 1);
 	transition:
 		height 0.9s $ease,
 		color 0.5s;
+
+	// Mobile : le titre + 2 lignes de texte dépassent 124 px et touchaient la ligne du dessus.
+	@media (width <= 600px) {
+		height: calc(160px + max(0px, 9.2vw - 40px));
+	}
 
 	&[data-open='true'] {
 		height: clamp(380px, 45vw, 820px);

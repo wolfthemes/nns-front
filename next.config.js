@@ -22,6 +22,12 @@ module.exports = withFaust({
 	sassOptions: {
 		loadPaths: [__dirname, 'node_modules'],
 	},
+	i18n: {
+		locales: ['en', 'fr'],
+		defaultLocale: 'en',
+		// La détection est faite par proxy.js (pays) ; celle de Next entrerait en conflit.
+		localeDetection: false,
+	},
 	images: {
 		remotePatterns: [
 			{

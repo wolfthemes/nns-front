@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { MotionConfig, motion } from 'motion/react';
 import ScrollFadeText from './ScrollFadeText';
+import Header from './Header';
 import SEO from './SEO';
 import RevealLines from './RevealLines';
 import { Archivo } from 'next/font/google';
@@ -25,18 +26,7 @@ export default function Home({ content: c }) {
 			<div id="top" className={`${archivo.className} ${s.page}`}>
 				<SEO />
 
-				<header className={s.header}>
-					<a href="#top" aria-label="NNS, Non Nobis Studio">
-						NNS
-					</a>
-					<nav aria-label="Navigation principale">
-						<a href="#projets">Projets</a>
-						<a href="#studio">Studio</a>
-						<a href="#contact" className={s.pill}>
-							Contact
-						</a>
-					</nav>
-				</header>
+				<Header nav={c.nav} home />
 				<div className={s.hero}>
 					<div className={s.letteringWrap}>
 						<HeroLettering image={c.heroImage} />
@@ -44,7 +34,7 @@ export default function Home({ content: c }) {
 					<div className={s.tagline}>
 						<motion.h1 {...reveal}>{c.title}</motion.h1>
 						<a href="#projets" className={s.underline}>
-							Voir les projets
+							{c.viewProjects}
 						</a>
 					</div>
 				</div>
@@ -76,7 +66,7 @@ export default function Home({ content: c }) {
 							{c.cta.email}
 						</a>
 						<span>© 2026 Non Nobis Studio</span>
-						<Link href="/mentions-legales">Mentions légales</Link>
+						<Link href="/mentions-legales">{c.legal}</Link>
 					</footer>
 				</section>
 			</div>
