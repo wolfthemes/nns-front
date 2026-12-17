@@ -6,16 +6,19 @@ const media = {
 		{
 			title: 'Rectángulo',
 			wordmark: { text: 'REECTANGULOO', font: 'stretch' },
+			url: 'https://rectangulo-com-mx.vercel.app/',
 			image: { src: '/img/rectangulo-plateau.jpg', alt: '', focal: '50% 45%' },
 		},
 		{
 			title: 'AMLA',
 			logo: { src: '/img/logos/amla.svg', ratio: 572 / 125 },
+			url: 'https://ml-archi-frontend-eight.vercel.app/',
 			image: { src: '/img/amla-villa.jpg', alt: '', focal: '50% 28%' },
 		},
 		{
 			title: 'Sable',
 			wordmark: { text: 'sable', font: 'urbanist' },
+			url: 'https://preview.wolfthemes.store/sable/landing/',
 			image: { src: '/img/sable-golden.jpg', alt: '', focal: '50% 24%' },
 		},
 	],
@@ -48,6 +51,7 @@ const copy = {
 			contact: 'Contact',
 		},
 		viewProjects: 'Voir les projets',
+		visit: 'Voir le site',
 		legal: 'Mentions légales',
 	},
 	en: {
@@ -70,6 +74,7 @@ const copy = {
 		},
 		nav: { label: 'Main navigation', projects: 'Projects', studio: 'Studio', contact: 'Contact' },
 		viewProjects: 'See projects',
+		visit: 'Visit site',
 		legal: 'Legal notice',
 	},
 };

@@ -47,7 +47,7 @@ export default function Home({ content: c }) {
 						</div>
 					</section>
 
-					<Projects title={c.projectsTitle} projects={c.projects} />
+					<Projects title={c.projectsTitle} projects={c.projects} visit={c.visit} />
 				</main>
 
 				<section id="contact" className={s.contact}>

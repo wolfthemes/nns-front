@@ -2,12 +2,13 @@ import { useState } from 'react';
 import Image from 'next/image';
 import { Urbanist } from 'next/font/google';
 import { motion } from 'motion/react';
+import { track } from '../../lib/track';
 import s from './Home.module.scss';
 
 const urbanist = Urbanist({ subsets: ['latin'], display: 'swap' });
 const fonts = { stretch: s.stretch, urbanist: `${urbanist.className} ${s.urbanist}` };
 
-export default function Projects({ title, projects }) {
+export default function Projects({ title, projects, visit }) {
 	const [open, setOpen] = useState(Math.min(1, projects.length - 1));
 
 	return (
@@ -37,6 +38,19 @@ export default function Projects({ title, projects }) {
 							style={{ objectFit: 'cover', objectPosition: p.image.focal }}
 						/>
 					</div>
+					{p.url && (
+						// Actif seulement quand la rangée est ouverte : un 1er clic (mobile) ouvre, le suivant suit le lien.
+						<a
+							className={s.visit}
+							href={p.url}
+							target="_blank"
+							rel="noopener noreferrer"
+							aria-label={`${p.title} : ${visit}`}
+							onClick={() => track('project_click', { project: p.title })}
+						>
+							<span>{visit} ↗</span>
+						</a>
+					)}
 					<div className={s.caption}>
 						<h3>
 							<button

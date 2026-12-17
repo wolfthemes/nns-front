@@ -332,6 +332,35 @@ $ease: cubic-bezier(0.7, 0, 0.2, 1);
 	}
 }
 
+// Lien plein cadre sur la rangée ouverte ; fermée, il est masqué (ni clic ni tabulation).
+.visit {
+	position: absolute;
+	inset: 0;
+	z-index: 2;
+	display: flex;
+	justify-content: flex-end;
+	align-items: flex-start;
+	padding: 18px $margin;
+	color: #fff;
+	font-size: 17px;
+	font-weight: 600;
+	visibility: hidden;
+
+	.project[data-open='true'] & {
+		visibility: visible;
+	}
+
+	&:hover {
+		text-decoration: none;
+	}
+
+	&:hover span,
+	&:focus-visible span {
+		text-decoration: underline;
+		text-underline-offset: 4px;
+	}
+}
+
 .contact {
 	background: $ink;
 	color: $paper;
