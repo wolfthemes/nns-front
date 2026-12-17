@@ -2,8 +2,8 @@ import { localeUrl } from '../lib/seo/site';
 
 export default function Sitemap() {}
 
-// ponytail: liste en dur, ajouter les nouvelles pages ici (chemin sans langue).
-const paths = ['', '/mentions-legales'];
+// ponytail: liste en dur. Pas de /mentions-legales : noindex voulu.
+const paths = [''];
 
 // Une entrée par langue, chacune avec ses alternates (hreflang).
 const entry = (locale, path) =>

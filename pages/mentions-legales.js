@@ -7,7 +7,7 @@ import Header from '../components/home/Header';
 import home from '../components/home/Home.module.scss';
 import s from '../components/legal/Legal.module.scss';
 import content from '../content/home';
-import { INDEXABLE, localeUrl } from '../lib/seo/site';
+import { localeUrl } from '../lib/seo/site';
 
 const archivo = Archivo({ subsets: ['latin'], axes: ['wdth'], display: 'swap' });
 const email = 'contact@nonnobis.studio';
@@ -167,7 +167,7 @@ export default function MentionsLegales() {
 			<Head>
 				<title>{c.title}</title>
 				<meta name="description" content={c.description} />
-				<meta name="robots" content={INDEXABLE ? 'index, follow' : 'noindex, nofollow'} />
+				<meta name="robots" content="noindex, follow" />
 				<link rel="canonical" href={url} />
 				<link rel="alternate" hrefLang="en" href={localeUrl('en', '/mentions-legales')} />
 				<link rel="alternate" hrefLang="fr" href={localeUrl('fr', '/mentions-legales')} />
