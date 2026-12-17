@@ -4,11 +4,16 @@ const path = require('node:path');
 
 const wordpressUrl = new URL(process.env.NEXT_PUBLIC_WORDPRESS_URL);
 
+// Indexable = déploiement de production Vercel (branche main) : rien à configurer.
+// Previews (stage), builds locaux et dev restent en noindex.
+const isProduction = process.env.VERCEL_ENV === 'production';
+
 /**
  * @type {import('next').NextConfig}
  **/
 module.exports = withFaust({
 	reactStrictMode: true,
+	env: { NEXT_PUBLIC_SITE_ENV: isProduction ? 'production' : '' },
 	// geist and ogl ship files Next must transpile.
 	transpilePackages: ['geist', 'ogl'],
 	// ponytail: inotify doesn't fire on WSL2's /mnt/c, so poll in dev.
@@ -49,7 +54,7 @@ module.exports = withFaust({
 	async headers() {
 		return [
 			// Keep every non-production deploy out of the index.
-			...(process.env.NEXT_PUBLIC_SITE_ENV === 'production'
+			...(isProduction
 				? []
 				: [{ source: '/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] }]),
 			{
