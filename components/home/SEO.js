@@ -3,7 +3,7 @@ import { useRouter } from 'next/router';
 import { INDEXABLE, SITE_URL, localeUrl } from '../../lib/seo/site';
 
 const name = 'Non Nobis Studio';
-const image = `${SITE_URL}/og.jpg`;
+const image = `${SITE_URL}/og-hero.jpg`;
 
 const COPY = {
 	fr: {
